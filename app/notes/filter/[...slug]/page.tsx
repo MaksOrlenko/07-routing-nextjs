@@ -8,15 +8,15 @@ import { fetchNotes } from "@/lib/api";
 import NotesClient from "./Notes.client";
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string[];
-  };
+  }>;
 };
 
 export default async function FilteredNotesPage({
   params,
 }: Props) {
-  const { slug } = params;
+  const { slug } = await params;
 
   const currentTag = slug?.[0] || "all";
 
